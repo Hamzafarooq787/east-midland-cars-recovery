@@ -11,7 +11,7 @@ export const metadata = {
 export default function ContactPage() {
   return <>
     <Motion/>
-    <PageIntro label="24/7 enquiries" title="Contact us">
+    <PageIntro label="24/7 enquiries" title="Let’s get you moving." image="car-towing" imageAlt="Technician securing a car wheel to a flatbed">
       Call, send a WhatsApp message or use the form to request a recovery quote.
     </PageIntro>
     <div className="wrap section page-stack">

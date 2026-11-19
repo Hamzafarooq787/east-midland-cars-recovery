@@ -35,7 +35,7 @@ export default async function ServicePage({ params }) {
     <section className="hero">
       <div className="wrap hero-grid detail-hero">
         <div className="hero-content">
-          <Link href="/services" className="text-link" data-hero-motion>← All services</Link>
+          <Link href="/services" className="text-link" data-hero-motion>All services</Link>
           <p className="eyebrow" data-hero-motion>24/7 East Midlands recovery</p>
           <h1 data-hero-motion>{service.name}</h1>
           <p className="hero-lead" data-hero-motion>{description}</p>
@@ -52,7 +52,7 @@ export default async function ServicePage({ params }) {
         <ul className="benefit-list">{benefits.map((benefit) => <li key={benefit}>{benefit}</li>)}</ul>
       </section>
       <section className="faq" aria-label={`${service.name} FAQs`} data-reveal>
-        <div><p className="eyebrow">Common questions</p><h2>FAQs</h2></div>
+        <div><p className="eyebrow">Common questions</p><h2>Your questions,<br/>answered.</h2></div>
         <div>{questions.map(([question, answer]) => <details key={question}>
           <summary>{question}<span aria-hidden="true"/></summary><p>{answer}</p>
         </details>)}</div>

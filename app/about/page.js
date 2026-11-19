@@ -11,13 +11,13 @@ export const metadata = {
 export default function About() {
   return <>
     <Motion/>
-    <PageIntro label="About us" title="Local recovery, day or night">
+    <PageIntro label="About us" title="Local help. Whenever you need it." image="hero" imageAlt="Recovery technician beside a flatbed truck">
       Car recovery, breakdown support and towing across Nottingham, Derby, Leicester and nearby areas.
     </PageIntro>
     <div className="wrap section page-stack">
       <section className="about-grid page-story" aria-label="Our story and why choose us" data-reveal>
         <div>
-          <h2>Our story</h2>
+          <p className="eyebrow">About East Midland Cars</p><h2>Here for the<br/>unexpected.</h2>
           <p>{business.name} serves drivers who need help getting a vehicle off the roadside or moved to another address.</p>
           <p>A breakdown can leave you unsure what to do next. We keep the process simple. Tell us where you are, what happened and where the vehicle needs to go, and we’ll explain the next steps.</p>
         </div>

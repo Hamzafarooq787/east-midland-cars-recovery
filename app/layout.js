@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Header, { Brand } from '../components/header';
 import { FloatingActions } from '../components/actions';
-import { business, nav, SITE_URL } from '../components/site';
+import { business, nav, services, SITE_URL } from '../components/site';
 import './globals.css';
 
 const socialImage = new URL('/images/og-image.jpg', SITE_URL).href;
@@ -31,9 +31,17 @@ export default function RootLayout({ children }) {
     <Header/>
     <main id="main">{children}</main>
     <footer className="site-footer">
-      <div className="wrap footer-inner">
-        <Brand/>
-        <nav aria-label="Footer menu">{nav.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}</nav>
+      <div className="wrap footer-grid">
+        <div className="footer-brand">
+          <Brand/>
+          <p>Car recovery, breakdown help and towing.<br/>Across the East Midlands, around the clock.</p>
+        </div>
+        <nav aria-label="Footer menu"><h2>Explore</h2>{nav.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}</nav>
+        <nav aria-label="Recovery services"><h2>Our services</h2>{services.map(({ name, slug }) => <Link key={slug} href={`/services/${slug}`}>{name}</Link>)}</nav>
+        <div className="footer-contact"><h2>Here 24/7</h2><a href={business.tel}>{business.phone}</a><a href={business.whatsapp}>Chat on WhatsApp</a><p>Nottingham · Derby · Leicester<br/>East Midlands, UK</p></div>
+      </div>
+      <div className="wrap footer-bottom">
+        <p>© {new Date().getFullYear()} East Midland Cars Recovery.</p>
         <div className="credit">Designed With <span aria-label="love">♥</span> by <a href="https://linkedo.co.uk/" target="_blank" rel="nofollow noopener noreferrer">Linkedo</a></div>
       </div>
     </footer>

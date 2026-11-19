@@ -14,7 +14,7 @@ export function Brand({ preload = false }) {
       alt="East Midland Cars Recovery and Breakdown 24/7"
       width={900}
       height={255}
-      sizes={preload ? '(max-width: 760px) 128px, 156px' : '156px'}
+      sizes="(max-width: 760px) 210px, 265px"
       preload={preload}
     />
   </Link>;
@@ -36,7 +36,7 @@ export default function Header() {
         <Icon name={open ? 'close' : 'menu'}/><span className="sr-only">{open ? 'Close menu' : 'Open menu'}</span>
       </button>
       <nav id="primary-menu" className={open ? 'primary-nav is-open' : 'primary-nav'} aria-label="Main menu">
-        {nav.map(([label, href]) => <Link key={href} href={href} aria-current={pathname === href ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</Link>)}
+        {nav.map(([label, href]) => <Link key={href} href={href} aria-current={(href === '/' ? pathname === '/' : pathname.startsWith(href)) ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</Link>)}
       </nav>
       <a className="button header-call" href={business.tel}><Icon name="phone" size={18}/> Call {business.phone}</a>
     </div>
