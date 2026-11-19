@@ -6,6 +6,7 @@ import { Icon } from '../components/icons';
 import Motion from '../components/motion';
 import { Coverage, RecoverySteps } from '../components/page-sections';
 import ServiceCards from '../components/service-cards';
+import Reviews from '../components/reviews';
 
 export const metadata = { alternates: { canonical: '/' } };
 
@@ -60,6 +61,7 @@ export default function Home() {
 
     <div className="wrap section"><RecoverySteps/></div>
     <div className="wrap"><Coverage/></div>
+    <Reviews/>
     <section className="wrap section faq" aria-labelledby="faq-heading" data-reveal>
       <div><p className="eyebrow">Before you get in touch</p><h2 id="faq-heading">A few common<br/>questions.</h2><p>Need something else? Give us a call.</p></div>
       <div>{faqs.map(([question, answer]) => <details key={question}><summary>{question}<span aria-hidden="true"/></summary><p>{answer}</p></details>)}</div>
