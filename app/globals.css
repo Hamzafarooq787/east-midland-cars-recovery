@@ -301,3 +301,14 @@ details p { padding: 0 25px 22px 0; font-size: .95rem; }
   html { scroll-behavior: auto; }
   *,*::before,*::after { transition-duration: .01ms !important; }
 }
+
+/* Keep dimensioned owner photos inside the existing image frames. */
+.hero-visual > .hero-photo,
+.story-photo > img,
+.intro-image > img,
+.hero-media > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}

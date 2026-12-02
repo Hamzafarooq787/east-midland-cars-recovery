@@ -7,12 +7,15 @@ import Motion from '../components/motion';
 import { Coverage, RecoverySteps } from '../components/page-sections';
 import ServiceCards from '../components/service-cards';
 import Reviews from '../components/reviews';
+import Gallery from '../components/gallery';
+import { ownerPhotos } from '../components/owner-photos';
+import { coverageText } from '../components/site';
 
 export const metadata = { alternates: { canonical: '/' } };
 
 const faqs = [
   ['Are you available 24/7?', 'Yes. You can get in touch for car recovery, breakdown recovery and towing at any time, including weekends.'],
-  ['Which areas do you cover?', 'We cover Nottingham, Derby, Leicester and surrounding areas across the East Midlands. Send us your location so we can confirm coverage.'],
+  ['Which areas do you cover?', coverageText],
   ['Can you recover my vehicle after an accident?', 'Yes. Share your location, the condition of your vehicle and where it needs to go so we can discuss collection.'],
   ['What details should I have ready?', 'Have your pickup location, vehicle make and model, a brief description of what happened and your preferred destination ready.'],
 ];
@@ -25,19 +28,19 @@ export default function Home() {
         <div className="hero-content">
           <p className="eyebrow" data-hero-motion>East Midlands recovery • 24 hours a day</p>
           <h1 data-hero-motion>Back on track.<br/><span>Day or night.</span></h1>
-          <p className="hero-lead" data-hero-motion>Car recovery, breakdown help and towing across Nottingham, Derby and Leicester. One call to take the next step.</p>
+          <p className="hero-lead" data-hero-motion>Car recovery, breakdown help and towing. {coverageText}</p>
           <div data-hero-motion><ContactActions/></div>
-          <div className="hero-footnote" data-hero-motion><Icon name="pin" size={18}/> Nottingham · Derby · Leicester & surrounding areas</div>
+          <div className="hero-footnote" data-hero-motion><Icon name="pin" size={18}/> Leicester · Derby · Nottingham · M1 · M69 · A47 · A46</div>
         </div>
         <div className="hero-visual">
-          <Image className="hero-photo" src="/images/vehicle-recovery.webp" alt="White recovery truck carrying a blue SUV through the East Midlands" fill sizes="(max-width: 760px) 100vw, 52vw" preload/>
+          <Image className="hero-photo" {...ownerPhotos.truck} sizes="(max-width: 760px) 100vw, 52vw" preload/>
           <div className="photo-caption"><span className="caption-icon"><Icon name="clock" size={25}/></span><div><strong>Recovery around the clock</strong><span>Call or WhatsApp, day or night</span></div></div>
         </div>
       </div>
     </section>
     <div className="trust-band">
       <ul className="wrap trust" aria-label="Service commitments">
-        {[['clock', 'Available 24/7', 'Day, night & weekends'], ['pin', 'East Midlands coverage', 'Three cities & surrounding areas'], ['whatsapp', 'A simple way to get help', 'Call or send a message']].map(([icon, title, copy]) =>
+        {[['clock', 'Available 24/7', 'Day, night & weekends'], ['pin', 'East Midlands coverage', 'Leicester, Derby & Nottingham'], ['whatsapp', 'A simple way to get help', 'Call or send a message']].map(([icon, title, copy]) =>
           <li key={title}><Icon name={icon} size={26}/><div><strong>{title}</strong><span>{copy}</span></div></li>)}
       </ul>
     </div>
@@ -49,7 +52,7 @@ export default function Home() {
 
     <section className="about-band">
       <div className="wrap story-grid" data-reveal>
-        <div className="story-photo"><Image src="/images/hero.webp" alt="Recovery technician beside a flatbed truck" fill sizes="(max-width: 760px) 100vw, 45vw"/></div>
+        <div className="story-photo"><Image {...ownerPhotos.blackConvertible} loading="lazy" sizes="(max-width: 760px) 100vw, 45vw"/></div>
         <div className="story-copy">
           <p className="eyebrow">Local help. Clear next steps.</p><h2>A difficult moment.<br/>A simple call.</h2>
           <p>When your vehicle can’t carry on, knowing what happens next makes a difference. We help you arrange collection and transport to your chosen destination.</p>
@@ -59,6 +62,7 @@ export default function Home() {
       </div>
     </section>
 
+    <Gallery/>
     <div className="wrap section"><RecoverySteps/></div>
     <div className="wrap"><Coverage/></div>
     <Reviews/>
