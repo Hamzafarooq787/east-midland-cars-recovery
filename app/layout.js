@@ -1,10 +1,21 @@
 import Link from 'next/link';
 import Header, { Brand } from '../components/header';
 import { FloatingActions } from '../components/actions';
-import { business, nav, services, SITE_URL } from '../components/site';
+import { business, nav, services, SITE_URL, areaServed, coverageText } from '../components/site';
 import './globals.css';
 
 const socialImage = new URL('/images/og-image.jpg', SITE_URL).href;
+
+const businessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'AutomotiveBusiness',
+  '@id': `${SITE_URL}/#business`,
+  name: business.name,
+  url: SITE_URL,
+  telephone: business.tel.slice(4),
+  email: business.email,
+  areaServed,
+};
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -28,6 +39,9 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return <html lang="en-GB"><body>
     <a className="skip-link" href="#main">Skip to content</a>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{
+      __html: JSON.stringify(businessSchema).replace(/</g, '\u003c'),
+    }}/>
     <Header/>
     <main id="main">{children}</main>
     <footer className="site-footer">
@@ -38,7 +52,7 @@ export default function RootLayout({ children }) {
         </div>
         <nav aria-label="Footer menu"><h2>Explore</h2>{nav.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}</nav>
         <nav aria-label="Recovery services"><h2>Our services</h2>{services.map(({ name, slug }) => <Link key={slug} href={`/services/${slug}`}>{name}</Link>)}</nav>
-        <div className="footer-contact"><h2>Here 24/7</h2><a href={business.tel}>{business.phone}</a><a href={business.whatsapp}>Chat on WhatsApp</a><p>Nottingham · Derby · Leicester<br/>East Midlands, UK</p></div>
+        <div className="footer-contact"><h2>Here 24/7</h2><a href={business.tel}>{business.phone}</a><a href={business.whatsapp}>Chat on WhatsApp</a><p>{coverageText}</p></div>
       </div>
       <div className="wrap footer-bottom">
         <p>© {new Date().getFullYear()} East Midland Cars Recovery.</p>

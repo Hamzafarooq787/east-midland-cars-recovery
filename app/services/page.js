@@ -1,3 +1,4 @@
+import { ownerPhotos } from '../../components/owner-photos';
 import Motion from '../../components/motion';
 import { PageIntro, RecoveryCta, RecoverySteps } from '../../components/page-sections';
 import ServiceCards from '../../components/service-cards';
@@ -11,7 +12,7 @@ export const metadata = {
 export default function Services() {
   return <>
     <Motion/>
-    <PageIntro label="Recovery & towing" title="The right help for your vehicle." image="car-recovery" imageAlt="Silver car being loaded onto a recovery truck">
+    <PageIntro label="Recovery & towing" title="The right help for your vehicle." photo={ownerPhotos.rampsRear}>
       From an unexpected breakdown to a planned tow, we help you get your vehicle where it needs to be.
     </PageIntro>
     <div className="wrap section page-stack">

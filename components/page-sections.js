@@ -1,8 +1,10 @@
 import Image from 'next/image';
 import { ContactActions } from './actions';
 import { Icon } from './icons';
+import { ownerPhotos } from './owner-photos';
+import { coverageText } from './site';
 
-export function PageIntro({ label, title, children, image = 'vehicle-recovery', imageAlt = 'Vehicle secured on a recovery truck in the East Midlands' }) {
+export function PageIntro({ label, title, children, photo = ownerPhotos.truck }) {
   return <section className="page-intro">
     <div className="wrap intro-grid">
       <div>
@@ -11,7 +13,7 @@ export function PageIntro({ label, title, children, image = 'vehicle-recovery', 
         <p className="page-lead" data-hero-motion>{children}</p>
       </div>
       <div className="intro-image">
-        <Image src={`/images/${image}.webp`} alt={imageAlt} fill sizes="(max-width: 760px) 100vw, 40vw" preload/>
+        <Image {...photo} loading="lazy" sizes="(max-width: 760px) 100vw, 40vw"/>
       </div>
     </div>
   </section>;
@@ -22,8 +24,8 @@ export function Coverage() {
     <div className="coverage-copy">
       <p className="eyebrow">Our local area</p>
       <h2 id="coverage-title">Across the<br/>East Midlands.</h2>
-      <p>From city streets to surrounding towns, we help drivers in Nottingham, Derby, Leicester and nearby areas.</p>
-      <ul className="coverage-cities">{['Nottingham', 'Derby', 'Leicester'].map(city => <li key={city}><Icon name="pin" size={18}/>{city}</li>)}</ul>
+      <p>{coverageText}</p>
+      <ul className="coverage-cities">{['Leicester', 'Derby', 'Nottingham'].map(city => <li key={city}><Icon name="pin" size={18}/>{city}</li>)}</ul>
       <p className="coverage-note">Send your postcode or a map pin to check pickup availability.</p>
     </div>
     <iframe

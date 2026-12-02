@@ -6,6 +6,7 @@ import Motion from '../../../components/motion';
 import { RecoveryCta } from '../../../components/page-sections';
 import { services } from '../../../components/site';
 import { details } from '../details';
+import { servicePhotos } from '../../../components/owner-photos';
 
 export const dynamicParams = false;
 
@@ -28,7 +29,7 @@ export default async function ServicePage({ params }) {
   const { slug } = await params;
   const service = services.find((item) => item.slug === slug);
   if (!service) notFound();
-  const { imageAlt, description, benefits, questions } = details[slug];
+  const { description, benefits, questions } = details[slug];
 
   return <>
     <Motion/>
@@ -42,7 +43,7 @@ export default async function ServicePage({ params }) {
           <div data-hero-motion><ContactActions/></div>
         </div>
         <div className="hero-media">
-          <Image src={`/images/${slug}.webp`} alt={imageAlt} fill sizes="(max-width: 760px) 100vw, 55vw" preload/>
+          <Image {...servicePhotos[slug]} loading="lazy" sizes="(max-width: 760px) 100vw, 55vw"/>
         </div>
       </div>
     </section>

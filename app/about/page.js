@@ -1,6 +1,7 @@
+import { ownerPhotos } from '../../components/owner-photos';
 import Motion from '../../components/motion';
 import { Coverage, PageIntro, RecoveryCta } from '../../components/page-sections';
-import { business, services } from '../../components/site';
+import { business, services, coverageText } from '../../components/site';
 
 export const metadata = {
   title: 'About Us',
@@ -11,8 +12,8 @@ export const metadata = {
 export default function About() {
   return <>
     <Motion/>
-    <PageIntro label="About us" title="Local help. Whenever you need it." image="hero" imageAlt="Recovery technician beside a flatbed truck">
-      Car recovery, breakdown support and towing across Nottingham, Derby, Leicester and nearby areas.
+    <PageIntro label="About us" title="Local help. Whenever you need it." photo={ownerPhotos.truck}>
+      {coverageText}
     </PageIntro>
     <div className="wrap section page-stack">
       <section className="about-grid page-story" aria-label="Our story and why choose us" data-reveal>
