@@ -52,7 +52,22 @@ export const ownerPhotos = {
 export const servicePhotos = {
   'car-recovery': ownerPhotos.blackConvertible,
   'breakdown-recovery': ownerPhotos.whiteSaloon,
-  'vehicle-recovery': ownerPhotos.quadBike,
-  'accident-recovery': ownerPhotos.rampsSide,
-  'car-towing': ownerPhotos.bedEquipment,
+  'vehicle-recovery': {
+    src: '/images/vehicle-recovery-illustration.webp',
+    alt: 'Illustration of a passenger car secured on a flatbed recovery truck',
+    width: 1200,
+    height: 800,
+  },
+  'accident-recovery': {
+    src: '/images/accident-recovery-illustration.webp',
+    alt: 'Illustration of a damaged car being loaded onto a recovery truck',
+    width: 1200,
+    height: 800,
+  },
+  'car-towing': {
+    src: '/images/car-towing-illustration.webp',
+    alt: 'Illustration of a car secured on a flatbed tow truck outside a garage',
+    width: 1200,
+    height: 800,
+  },
 };
